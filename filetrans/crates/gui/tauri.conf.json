@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicedoc/static/main/.schema/tauri/config.v2.json",
+  "productName": "FileTrans",
+  "version": "0.1.0",
+  "identifier": "com.filetrans.gui",
+  "build": {
+    "frontendDist": "./frontend"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "FileTrans",
+        "width": 900,
+        "height": 650,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {}
+  }
+}

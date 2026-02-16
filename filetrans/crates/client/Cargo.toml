@@ -1,0 +1,17 @@
+[package]
+name = "filetrans-client"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "filetrans-client"
+path = "src/main.rs"
+
+[dependencies]
+filetrans-core = { path = "../core" }
+tokio = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+indicatif = { workspace = true }

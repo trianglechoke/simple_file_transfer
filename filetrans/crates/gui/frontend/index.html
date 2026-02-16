@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileTrans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Header Bar ─────────────────────────────────────────────── -->
+  <header id="connection-bar">
+    <div class="header-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/>
+        <polyline points="13 2 13 9 20 9"/>
+        <line x1="9" y1="13" x2="15" y2="13"/>
+        <line x1="9" y1="17" x2="15" y2="17"/>
+      </svg>
+      <span class="brand-name">FileTrans</span>
+    </div>
+
+    <div class="header-connection">
+      <div class="server-input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+          <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+          <line x1="6" y1="6" x2="6.01" y2="6"/>
+          <line x1="6" y1="18" x2="6.01" y2="18"/>
+        </svg>
+        <input type="text" id="server-addr" placeholder="Server address (e.g. 127.0.0.1:9000)" value="127.0.0.1:9000" />
+      </div>
+      <button id="btn-connect" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"/>
+          <path d="M12 5l7 7-7 7"/>
+        </svg>
+        <span>Connect</span>
+      </button>
+    </div>
+
+    <div class="header-status">
+      <span id="status-indicator" class="status-dot disconnected" title="Disconnected"></span>
+      <button id="btn-mount" class="btn btn-ghost btn-icon-only" disabled title="Mount as Windows drive">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M12 8v8"/>
+          <path d="M8 12h8"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── Navigation Bar ─────────────────────────────────────────── -->
+  <nav id="toolbar">
+    <div id="breadcrumb">
+      <span class="crumb" data-path=".">
+        <svg class="crumb-home-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Root
+      </span>
+    </div>
+    <div id="toolbar-actions">
+      <button id="btn-upload" class="btn btn-primary btn-sm" title="Upload files">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span>Upload</span>
+      </button>
+      <button id="btn-newfolder" class="btn btn-secondary btn-sm" title="Create new folder">
+        <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+          <line x1="12" y1="11" x2="12" y2="17"/>
+          <line x1="9" y1="14" x2="15" y2="14"/>
+        </svg>
+        <span>New Folder</span>
+      </button>
+      <button id="btn-refresh" class="btn btn-ghost btn-sm btn-icon-only" title="Refresh">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0114.85-3.36L23 10"/>
+          <path d="M20.49 15a9 9 0 01-14.85 3.36L1 14"/>
+        </svg>
+      </button>
+      <span class="toolbar-separator"></span>
+      <div class="view-toggle">
+        <button id="btn-view-list" class="btn btn-ghost btn-sm btn-icon-only active" title="List view">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </button>
+        <button id="btn-view-grid" class="btn btn-ghost btn-sm btn-icon-only" title="Grid view">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── File Area ──────────────────────────────────────────────── -->
+  <main id="file-list-container">
+    <!-- List view header -->
+    <div id="file-list-header">
+      <span class="col-name">Name</span>
+      <span class="col-size">Size</span>
+      <span class="col-modified">Modified</span>
+      <span class="col-actions"></span>
+    </div>
+
+    <!-- File list body -->
+    <div id="file-tbody">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon-wrap">
+          <svg class="empty-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+            <line x1="6" y1="6" x2="6.01" y2="6"/>
+            <line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+        </div>
+        <p class="empty-title">Connect to a server</p>
+        <p class="empty-subtitle">Enter your server address above and click Connect to get started</p>
+      </div>
+    </div>
+
+    <!-- Drop overlay -->
+    <div id="drop-overlay">
+      <div class="drop-content">
+        <svg class="drop-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 16 12 12 8 16"/>
+          <line x1="12" y1="12" x2="12" y2="21"/>
+          <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+        </svg>
+        <p class="drop-text">Drop files to upload</p>
+        <p class="drop-hint">Files will be uploaded to the current directory</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── Status Bar ─────────────────────────────────────────────── -->
+  <footer id="status-bar">
+    <span id="status-message">Ready</span>
+    <div id="progress-container" class="hidden">
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+      <span id="progress-text"></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
